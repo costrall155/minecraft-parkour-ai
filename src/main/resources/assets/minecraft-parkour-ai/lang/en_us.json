@@ -1,4 +1,8 @@
 {
+  "key.category.minecraft-parkour-ai.controls": "Minecraft Parkour AI",
   "key.minecraft-parkour-ai.start": "Start / Stop Parkour AI",
-  "key.minecraft-parkour-ai.pause": "Pause / Resume Parkour AI"
+  "key.minecraft-parkour-ai.pause": "Pause / Resume Parkour AI",
+  "key.minecraft-parkour-ai.hud": "Toggle Parkour AI HUD",
+  "key.minecraft-parkour-ai.stats": "Open Parkour AI Statistics",
+  "key.minecraft-parkour-ai.training": "Toggle Parkour AI Training Mode"
 }
