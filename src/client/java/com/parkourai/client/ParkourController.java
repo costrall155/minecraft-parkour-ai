@@ -28,7 +28,7 @@ final class ParkourController {
 
     static void tick(Minecraft mc) {
         if (mc.player == null || mc.level == null) { release(mc); return; }
-        long window = mc.getWindow().getWindow();
+        long window = mc.getWindow().handle();
         boolean k = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_K) == GLFW.GLFW_PRESS;
         boolean l = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_L) == GLFW.GLFW_PRESS;
         boolean h = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_H) == GLFW.GLFW_PRESS;
