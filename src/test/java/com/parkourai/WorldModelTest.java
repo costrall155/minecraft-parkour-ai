@@ -150,8 +150,8 @@ class WorldModelTest {
     @Test
     void stairsSlabsAndNarrowPlatformsGetTheirOwnMovementTypes() {
         Platform current = TestFixtures.block(0, 0, 2, 2);
-        Platform stair = TestFixtures.block(0, 0, 2, 2, BlockKind.STAIR);
-        Platform slab = TestFixtures.block(2, 0, 0, 2, BlockKind.SLAB);
+        Platform stair = TestFixtures.block(0, 0, 2, 2, 2, BlockKind.STAIR);
+        Platform slab = TestFixtures.block(2, 0, 0, 2, 2, BlockKind.SLAB);
         Platform narrow = TestFixtures.narrow(1, 0, 4);
         Platform wide = TestFixtures.block(0, 4, 2, 2);
 

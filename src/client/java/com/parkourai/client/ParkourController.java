@@ -446,9 +446,7 @@ final class ParkourController {
         nextAdjustment = "None";
         if (trainingMode) {
             if (!training.isActive()) {
-                if (!training.restoreFromStore()) {
-                    training.start();
-                }
+                training.start();
             } else if (training.isPaused()) {
                 training.resume();
             }
@@ -555,8 +553,10 @@ final class ParkourController {
             input.releaseOwned();
             target = null;
             currentStep = null;
-            lastMessage = "Waiting for a reachable platform";
-            return false;
+            waitingForBlock = true;
+            waiter.beginForNewPlatform(snapshot);
+            lastMessage = "Waiting for delayed platform";
+            return true;
         }
         RouteStep step = route.first().orElse(null);
         if (step == null) {
@@ -776,9 +776,10 @@ final class ParkourController {
             TrainingSession saved = data.activeSession();
             if (saved != null && saved.active() && !saved.finished()) {
                 training.restore(saved);
+                training.pause();
                 trainingMode = true;
                 courseTracker = new CourseTracker(config.course());
-                lastMessage = "Recovered training session";
+                lastMessage = "Recovered training session; press K to resume";
             }
         }
     }

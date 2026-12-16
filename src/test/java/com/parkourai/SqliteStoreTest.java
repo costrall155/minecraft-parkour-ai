@@ -202,6 +202,7 @@ class SqliteStoreTest {
                 null,
                 null
             );
+            Thread.sleep(10L);
             Path secondBackup = store.backup(backupDir);
             assertThat(SqliteStore.listBackups(backupDir)).hasSize(2);
             SqliteStore.pruneBackups(backupDir, 1);

@@ -158,7 +158,7 @@ class MovementControllerTest {
     @Test
     void handlesStairsSlabsAndStepUp() {
         Platform current = TestFixtures.block(0, 0, 2, 2);
-        Platform stair = TestFixtures.block(0, 0, 2, 2, com.parkourai.core.model.BlockKind.STAIR);
+        Platform stair = TestFixtures.block(0, 0, 2, 2, 2, com.parkourai.core.model.BlockKind.STAIR);
         TargetCandidate stairTarget = TestFixtures.candidate(
             stair, 0.0, 0.0, Direction8.AHEAD, MovementType.STAIR_CLIMB, new Point2(1.0, 1.8)
         );
@@ -171,7 +171,7 @@ class MovementControllerTest {
         assertThat(stairOutput.jump()).isFalse();
         assertThat(stairOutput.sprint()).isFalse();
 
-        Platform slab = TestFixtures.block(2, 0, 0, 2, com.parkourai.core.model.BlockKind.SLAB);
+        Platform slab = TestFixtures.block(2, 0, 0, 2, 2, com.parkourai.core.model.BlockKind.SLAB);
         TargetCandidate slabTarget = TestFixtures.candidate(
             slab, 0.0, -0.5, Direction8.LEFT, MovementType.SLAB_NAV, new Point2(1.8, 1.0)
         );
