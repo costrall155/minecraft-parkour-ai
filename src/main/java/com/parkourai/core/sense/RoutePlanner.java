@@ -141,12 +141,13 @@ public final class RoutePlanner {
                     double cumulativeCandidate = path.score + candidate.score();
                     steps.add(new RouteStep(candidate, plan, contextKey, cumulativeCandidate));
 
-                    double routeScore = cumulativeCandidate - 0.55 * steps.size();
+                    double averageStepScore = cumulativeCandidate / steps.size();
+                    double routeScore = averageStepScore - 0.9 * (steps.size() - 1);
                     if (goal != null) {
                         double endDistance = horizontalDistance(
                             candidate.platform().centerX(), candidate.platform().centerZ(), goal
                         );
-                        routeScore += endDistance - startGoalDist;
+                        routeScore += (endDistance - startGoalDist) * 0.9;
                         if (endDistance <= 1.5) {
                             routeScore -= 5.0;
                         }
