@@ -116,11 +116,18 @@ final class SimulatedParkour {
         Platform start = TestFixtures.block(0, 0, 2, 2);
         Platform ahead = TestFixtures.block(0, 4, 2, 2);
         Platform narrow = TestFixtures.narrow(1, 0, 3);
-        Platform diagonal = new Platform(List.of(new SurfaceCell(
-            3, 0, 3, 1.0,
-            3.41421356, 6.41421356, 3.41421356, 6.41421356,
-            BlockKind.FULL, true, "sim-diagonal"
-        )));
+        Platform diagonal = new Platform(List.of(
+            new SurfaceCell(
+                3, 0, 3, 1.0,
+                3.41421356, 4.91421356, 3.41421356, 6.41421356,
+                BlockKind.FULL, true, "sim-diagonal-a"
+            ),
+            new SurfaceCell(
+                4, 0, 3, 1.0,
+                4.91421356, 6.41421356, 3.41421356, 6.41421356,
+                BlockKind.FULL, true, "sim-diagonal-b"
+            )
+        ));
         Platform slab = new Platform(List.of(TestFixtures.slabCell(0, 0, 2)));
         return List.of(
             new Obstacle("sprint-gap-2.0", start, ahead, 2.0, 0.0, Direction8.AHEAD,
