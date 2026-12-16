@@ -68,4 +68,10 @@ java {
 
 test {
     useJUnitPlatform()
+    testLogging {
+        events "failed"
+        exceptionFormat "full"
+        showStackTraces true
+        showCauses true
+    }
 }

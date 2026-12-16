@@ -65,6 +65,7 @@ class SqliteStoreTest {
     @Test
     void savesAndLoadsAttemptsStrategiesAndStats() throws Exception {
         Path file = tempDir.resolve("parkour.db");
+        StrategyPlan attemptPlan = StrategyPlan.baseline(MovementType.SPRINT_JUMP).withSprint(true);
         StrategyPlan plan = StrategyPlan.baseline(MovementType.SPRINT_JUMP).withSprint(true).withTakeoffTicks(1);
         String contextKey = "g4:h0:dAHEAD:l2:mSPRINT_JUMP:s0:t0:r2";
         try (SqliteStore store = new SqliteStore(file)) {
@@ -79,7 +80,7 @@ class SqliteStoreTest {
             assertThat(loaded.outcome()).isEqualTo(AttemptOutcome.SUCCESS);
             assertThat(loaded.metrics().gap()).isEqualTo(2.0);
             assertThat(loaded.metrics().movementType()).isEqualTo(MovementType.SPRINT_JUMP);
-            assertThat(loaded.plan().parameterKey()).isEqualTo(plan.parameterKey());
+            assertThat(loaded.plan().parameterKey()).isEqualTo(attemptPlan.parameterKey());
             assertThat(loaded.timestampMillis()).isEqualTo(2000L);
 
             List<StrategyRecord> strategies = store.loadAllStrategies();
