@@ -1,0 +1,60 @@
+name: build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6.5.0
+
+      - name: Set up JDK 25 for Gradle
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build and test
+        run: ./gradlew build --console=plain
+
+      - name: Verify Java 21 class files
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="build/libs/minecraft-parkour-ai-0.1.0.jar"
+          test -f "$JAR"
+          javap -verbose -classpath "$JAR" com.parkourai.client.ParkourAiClient | grep -F "major version: 65"
+
+      - name: Verify bundled SQLite driver
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="build/libs/minecraft-parkour-ai-0.1.0.jar"
+          jar tf "$JAR" | grep -F "META-INF/jars/" | grep -F "sqlite-jdbc"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: minecraft-parkour-ai-jars
+          path: build/libs/*.jar
+          if-no-files-found: error
