@@ -35,7 +35,25 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build and test
-        run: ./gradlew build --console=plain
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            set +e
+            ./gradlew build --console=plain 2>&1 | tee /tmp/gradle-build.log
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then
+              exit 0
+            fi
+            if grep -qE "429|Could not resolve|Could not GET|Could not download" /tmp/gradle-build.log; then
+              echo "Dependency download failed (attempt $attempt). Retrying after a short wait..."
+              sleep $((attempt * 20))
+            else
+              exit "$status"
+            fi
+          done
+          exit 1
 
       - name: Verify Java 21 class files
         shell: bash
